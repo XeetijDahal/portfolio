@@ -4,11 +4,18 @@ import { doc, getDoc } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useLang } from "./Language";
 import Loader from "./Loader";
+import inosuke from "../public/images/inosuke.jpg";
+import inosukeIcon from "../public/images/inosuke-gif.gif";
+import hinata from "../public/images/hinata.png";
+import hinataIcon from "../public/images/hinata-gif.gif";
+import sawamura from "../public/images/sawamura.jpg";
+import sawamuraIcon from "../public/images/sawamura-gif.gif";
+import myPhoto from "../public/images/me.jpeg";
 
 const themes = [
-  { id: "inosuke", name: "Inosuke", c: "#4ea8de", bg: "/images/inosuke.jpg", icon: "/images/inosuke-gif.gif" },
-  { id: "hinata", name: "Hinata", c: "#ff7b00", bg: "/images/hinata.png", icon: "/images/hinata-gif.gif" },
-  { id: "sawamura", name: "Sawamura", c: "#d9d9d9", bg: "/images/sawamura.jpg", icon: "/images/sawamura-gif.gif" },
+  { id: "inosuke", name: "Inosuke", c: "#4ea8de", bg: inosuke, icon: inosukeIcon },
+  { id: "hinata", name: "Hinata", c: "#ff7b00", bg: hinata, icon: hinataIcon },
+  { id: "sawamura", name: "Sawamura", c: "#d9d9d9", bg: sawamura, icon: sawamuraIcon },
 ];
 
 export default function Home() {
@@ -30,10 +37,10 @@ export default function Home() {
     <>
       <div
         className={activeTheme ? "bg on" : "bg"}
-        style={activeTheme ? { backgroundImage: `url(${activeTheme.bg})` } : undefined}
+        style={activeTheme ? { backgroundImage: `url(${activeTheme.bg.src})` } : undefined}
       />
       <main className="hero">
-        <img className="me" src="/images/me.jpeg" alt="My photo" />
+        <img className="me" src={myPhoto.src} alt="My photo" />
         <h1>{me[lang]?.name}</h1>
         <p className="about">{me[lang]?.about}</p>
       </main>
@@ -49,7 +56,7 @@ export default function Home() {
             onBlur={() => setActive(null)}
             onClick={() => setActive(t.id)}
           >
-            <img src={t.icon} alt={t.name} />
+            <img src={t.icon.src} alt={t.name} />
           </button>
         ))}
       </nav>

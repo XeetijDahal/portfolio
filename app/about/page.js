@@ -5,6 +5,7 @@ import { db } from "../../lib/firebase";
 import { useLang } from "../Language";
 import Loader from "../Loader";
 import RichText from "../RichText";
+import myPhoto from "../../public/images/kshitijdahalphoto.jpg";
 
 // turns a Drive or Google Docs share link into a download link
 function download(url = "") {
@@ -33,7 +34,7 @@ export default function About() {
   return (
     <main className="page about-grid">
       <div className="photo-frame">
-        <img src="/images/Kshitijdahalphoto.jpg" alt={me[lang]?.name || "Kshitij Dahal"} />
+        <img src={myPhoto.src} alt={me[lang]?.name || "Kshitij Dahal"} />
       </div>
       <div className="about-box">
         <h1>{lang === "de" ? "Über mich" : "About me"}</h1>
